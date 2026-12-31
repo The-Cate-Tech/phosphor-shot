@@ -1,0 +1,51 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.TH PHOSPHOR-SHOT 1 "December 2026" "Phosphor Shot 0.1.0"
+.SH NAME
+phosphor-shot \- screenshots that cover private things, and screen recording
+.SH SYNOPSIS
+.B phosphor-shot
+[\fIFILE\fR...]
+.br
+.B phosphor-shot
+\fIcommand\fR [\fIoptions\fR]
+.SH DESCRIPTION
+Without a command it opens the window, with the pictures you name.
+Pictures are never changed and files never replaced. Shot can miss things: look a
+picture over before you share it. Nothing in a recording is covered.
+.SH COMMANDS
+.TP
+\fBcapture\fR [\fISECONDS\fR]
+Take a screenshot now, or after up to 60 seconds, with the desktop's own picker.
+.TP
+.B record
+Open the recording page.
+.TP
+.B stop
+Stop recording and save.
+.TP
+\fBfind\fR [\fIoptions\fR] \fIFILE\fR...
+List what's private in a PNG or JPG picture, and where.
+.TP
+\fBcover\fR [\fIoptions\fR] \fIFILE\fR...
+Save a covered copy beside each picture and print its name.
+.TP
+\fBprint\-key\fR [\fBshot\fR|\fBgnome\fR]
+What the Print key does on GNOME, or change it.
+.TP
+\fB\-\-selftest\fR, \fB\-\-version\fR, \fB\-\-help\fR
+.SH OPTIONS
+.TP
+.B \-\-no\-faces
+Look for text only.
+.TP
+\fB\-l\fR, \fB\-\-language\fR \fICODE\fR
+Language in the picture, such as eng, spa, or eng+spa. Languages come from the
+tesseract\-langpack packages.
+.TP
+\fB\-o\fR, \fB\-\-folder\fR \fIFOLDER\fR
+Where covered copies go.
+.SH FILES
+.TP
+.I ~/.config/phosphor\-shot/settings.json
+.SH AUTHOR
+Dennis Walter Godowsky, a.k.a. Cate-Tech. GPL-3.0-or-later.

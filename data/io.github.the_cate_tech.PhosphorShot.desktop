@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Phosphor Shot
+GenericName=Screenshots and Recording
+Comment=Screenshots that cover private things before you share them
+Exec=phosphor-shot %F
+Icon=io.github.the_cate_tech.PhosphorShot
+Terminal=false
+Categories=Utility;GTK;
+Keywords=screenshot;screen;capture;record;screencast;redact;blur;hide;privacy;annotate;print;
+MimeType=image/png;image/jpeg;
+StartupNotify=true
+StartupWMClass=io.github.the_cate_tech.PhosphorShot
+Actions=capture;record;
+
+[Desktop Action capture]
+Name=Take a screenshot
+Exec=phosphor-shot capture
+
+[Desktop Action record]
+Name=Record the screen
+Exec=phosphor-shot record

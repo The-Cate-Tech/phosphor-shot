@@ -1,71 +1,79 @@
 # Phosphor Shot
 
-Screenshots and screen recordings that redact themselves before you share them.
+<img src="data/icons/hicolor/128x128/apps/io.github.the_cate_tech.PhosphorShot.png" align="right" alt="">
 
-> **Status: planning.** No code yet. This repo holds the goals, decisions and plans so the idea is fully written down before development starts. Part of the [Phosphor suite](https://github.com/The-Cate-Tech/phosphor-suite) by Cate-Tech.
+**Share the screen, not your secrets.** Take a screenshot, and Shot looks for email addresses, passwords, keys, phone numbers, IP addresses, serial numbers and faces, and covers them before you save or copy. It records the screen too.
 
-## End goal
+For Rocky and RHEL 10. Part of the [Phosphor suite](https://github.com/The-Cate-Tech/phosphor-suite) by Dennis Godowsky, a.k.a. Cate-Tech.
 
-Screenshots and screen recordings can be shared without accidentally leaking an email address, IP, serial or face, because Shot finds and blurs them before anything is saved.
+![A screenshot with nine private things covered](docs/screenshots/covered.png)
 
-## What it will do
+## Install
 
-- Auto-redact preview: before saving or copying, Shot finds and blurs emails, IP and MAC addresses, phone numbers, serials and API-key-shaped strings (OCR plus patterns), and faces (optional). You toggle each box on or off.
-- Metadata stripped by default.
-- Recording with Phosphor Mic: choose Mic's cleaned-up virtual mic as the voice source, which is a natural tutorial-maker pairing with Film.
-- Steps mode: each click becomes a numbered screenshot with a caption, exported as a how-to PDF or a Notes page. Great for helping family over the phone.
+Add the Phosphor repository once. After that, Shot installs and updates like everything else:
 
-## First release (v0.1)
+```bash
+sudo dnf install https://the-cate-tech.github.io/phosphor-packages/phosphor-repo.rpm
+sudo dnf install phosphor-shot
+```
 
-- Capture a region, window or full screen through the portal. Simple annotate: arrow, box, text, blur. Copy or save.
-- Auto-redact for text patterns (Tesseract OCR plus a regex library shared with Doctor's redactor).
-- Screen recording to MP4/WebM through the portal and GStreamer, with the system audio and mic chosen.
+Everything it needs is in Rocky's own BaseOS and AppStream.
 
-See [ROADMAP.md](ROADMAP.md) for what comes after.
+## What it does
 
-## How it fits the suite
+- **Covers private things by itself.** Every find is listed beside the picture. Click a box, or its switch, to uncover it.
+- **Covers for good.** A solid box replaces the pixels; nothing under it is in the saved file. Blur is there for looks, not for secrets: blurred text can sometimes be worked out.
+- **Knows your own names:** your user name, this PC's name, your Wi-Fi's name, your drives' serial numbers.
+- **Marks up:** box, arrow, text, crop, and undo.
+- **Saves pixels only.** No date, place or program name inside the file. Never over a file that's there.
+- **Cleans up after the desktop.** GNOME saves every screenshot uncovered in Pictures and on the clipboard. Shot removes that copy right away. You can switch this off.
+- **Records** a screen or a window, with a microphone and the PC's sound. [Phosphor Mic](https://github.com/The-Cate-Tech/phosphor-mic) shows up in the list of microphones.
 
-Group: **Everyday utilities**.
+## What it can't promise
 
-- Mic (clean voice for recordings)
-- Film (editing recordings)
-- Notes (steps mode)
-- Share (send to phone)
-- Doctor (shared redaction library)
+- **It can miss things.** Tiny, blurry, handwritten or unusual text, names of other people, street addresses. Look the picture over before you share it.
+- **Nothing in a recording is covered.** Shot says so before and while it records.
+- **GNOME shows its own notice** with a small picture after each screenshot, and says you can paste it. By then Shot has emptied the clipboard.
+- A clipboard manager that keeps a history may have kept the uncovered copy. Shot can't reach into that.
 
-Every Phosphor app follows the same rules: zero telemetry, works fully without AI, a local model may only propose and a person approves, GPL-3.0-or-later, RHEL/Rocky 10+ first.
+## The Print key
 
-## Where things will live
+Shot asks once whether the Print key should open it. GNOME's own tool then moves to Super+Print. You can give the key back in Settings. Do that before you uninstall Shot, or the key does nothing.
 
-| What | Where |
-|---|---|
-| Settings | `~/.config/phosphor-shot/` |
-| App data and the change journal | `~/.local/share/phosphor-shot/journal.jsonl` |
-| Cache (safe to delete) | `~/.cache/phosphor-shot/` |
-| Phosphor bus socket (off by default) | `$XDG_RUNTIME_DIR/phosphor-shot.sock` (mode 0600) |
-| Default save folder | `~/Pictures/Screenshots/` and `~/Videos/Screencasts/` |
+## In the terminal
 
-## Identity
+```bash
+phosphor-shot capture
+phosphor-shot find picture.png
+phosphor-shot cover picture.png
+phosphor-shot print-key gnome
+```
 
-- Command: `phosphor-shot`
-- App ID: `io.github.the_cate_tech.PhosphorShot`
-- Repo: `The-Cate-Tech/phosphor-shot`
+`phosphor-shot --help` and `man phosphor-shot` list everything.
 
-## Docs
+## Recording: MP4 or WebM
 
-| File | What's in it |
-|---|---|
-| [ROADMAP.md](ROADMAP.md) | v0.1 scope, what comes later, milestones |
-| [DECISIONS.md](DECISIONS.md) | Every decision so far, numbered, with the reason |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Stack, parts, paths, how Phosphor connects |
-| [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | What must be decided before code |
-| [LICENSING.md](LICENSING.md) | Licence, every dependency and how it's used |
-| [PRIVACY.md](PRIVACY.md) | Exactly what touches the network, and what never does |
-| [TESTING.md](TESTING.md) | The manual and CI test plan |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | The original planning brief, kept as written |
-| [docs/ICON.md](docs/ICON.md) | Icon spec |
-| [CHANGELOG.md](CHANGELOG.md), [TRADEMARKS.md](TRADEMARKS.md) | History, name and icon rules |
+WebM works on every Rocky and RHEL PC. MP4 needs an H.264 encoder, which Shot doesn't bring because of patents; it uses the graphics card's, or one you installed. "Best for this PC" picks MP4 if it works.
 
-## Licence
+## Privacy
 
-GPL-3.0-or-later. Copyright (C) 2026 Dennis Walter Godowsky. See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).
+Everything happens on your PC. The only connection is asking the Phosphor repository for updates when you click the version number. No account, no telemetry. [PRIVACY.md](PRIVACY.md) has the details.
+
+## Build it
+
+```bash
+sudo dnf config-manager --set-enabled crb
+sudo dnf install rust cargo gcc make gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel
+make
+sudo make install
+```
+
+## AI assistance
+
+The code, documents and icon were written with Claude Opus 5.6 (Anthropic), to Dennis Godowsky's design and decisions. The tests in [TESTING.md](TESTING.md) were run by Claude in containers. The app finds text with rules, not with a language model. Faces are found by a small neural network that only says where a face is, never whose; it's part of the program and works offline.
+
+## More
+
+[DECISIONS.md](DECISIONS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [ROADMAP.md](ROADMAP.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [TESTING.md](TESTING.md) · [LICENSING.md](LICENSING.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [TRADEMARKS.md](TRADEMARKS.md)
+
+GPL-3.0-or-later. Copyright (C) 2026 Dennis Walter Godowsky.

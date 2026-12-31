@@ -2,30 +2,23 @@
 
 ## End goal
 
-Screenshots and screen recordings can be shared without accidentally leaking an email address, IP, serial or face, because Shot finds and blurs them before anything is saved.
+Screenshots and recordings can be shared without accidentally leaking an email address, IP, serial number or face.
 
-## Milestones
+## Done: 0.1
 
-| Version | Meaning |
-|---|---|
-| 0.0 (now) | Planning repo. Docs only. Open questions answered here first. |
-| 0.1 | First usable release: the scope below, all packages, tested on Rocky 10 first. |
-| 0.2+ | The "Later" list, one item at a time, each with its own decision entry. |
-| 1.0 | Feature-complete for the end goal, tested on Petra and clean installs, docs current. |
+Area, window and screen; automatic covering of text and faces; cover, blur, box, arrow, text, crop; copy and save; recording to WebM and MP4; the Print key; terminal commands.
 
-## v0.1 scope
+## 0.2
 
-- Capture a region, window or full screen through the portal. Simple annotate: arrow, box, text, blur. Copy or save.
-- Auto-redact for text patterns (Tesseract OCR plus a regex library shared with Doctor's redactor).
-- Screen recording to MP4/WebM through the portal and GStreamer, with the system audio and mic chosen.
+- Link to Phosphor Local AI (`capture`, `propose_redactions`, `record_start`, `record_stop`), off until switched on, with the suite's warnings
+- Move and resize a mark instead of drawing it again
+- Your own words to always cover
+- A Do Not Disturb switch while recording
 
 ## Later
 
-- Face blur, steps mode, GIF export, send to phone through Share.
-
-## Before code starts
-
-1. Answer [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) and move each answer into [DECISIONS.md](DECISIONS.md).
-2. Verify and record every licence listed in [LICENSING.md](LICENSING.md).
-3. Make the icon with `tools/make-icon.py` per [docs/ICON.md](docs/ICON.md).
-4. Copy the design tokens from Phosphor Mic.
+- Steps mode: each click becomes a numbered screenshot with a caption, saved as a how-to
+- Covering things in recordings
+- GIF; send to the phone through Phosphor Share
+- A local vision model that points out what the rules miss, clearly labelled, and a person confirms
+- AppImage, .deb, Arch and Flatpak, once the suite's RPMs are fully tested

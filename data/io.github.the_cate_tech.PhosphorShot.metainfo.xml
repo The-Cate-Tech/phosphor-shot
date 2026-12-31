@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.the_cate_tech.PhosphorShot</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Phosphor Shot</name>
+  <summary>Hide secrets in your screenshots</summary>
+  <developer id="io.github.the_cate_tech">
+    <name>Dennis Godowsky (Cate-Tech)</name>
+  </developer>
+  <description>
+    <p>
+      Take a screenshot, and Shot looks for private things and covers them before you save or
+      copy: email addresses, passwords and keys, phone and card numbers, IP addresses, serial
+      numbers, your own names, and faces. Click a box to uncover it.
+    </p>
+    <ul>
+      <li>Solid boxes replace the pixels, so nothing under them is in the saved file</li>
+      <li>Cover, blur, box, arrow, text and crop, with undo</li>
+      <li>Saves PNG or JPG with nothing in the file but the picture</li>
+      <li>Removes the uncovered copy that the desktop leaves in Pictures and on the clipboard</li>
+      <li>Records a screen or one window, with a microphone and the sound of the PC</li>
+      <li>Opens with the Print key, if you like</li>
+      <li>Works in the terminal too: phosphor-shot cover picture.png</li>
+    </ul>
+    <p>
+      Shot can miss things, so look a picture over before you share it. Nothing in a recording
+      is covered. Everything happens on your own PC. No account, no telemetry.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.the_cate_tech.PhosphorShot.desktop</launchable>
+  <provides>
+    <binary>phosphor-shot</binary>
+  </provides>
+  <url type="homepage">https://github.com/The-Cate-Tech/phosphor-shot</url>
+  <url type="bugtracker">https://github.com/The-Cate-Tech/phosphor-shot/issues</url>
+  <url type="vcs-browser">https://github.com/The-Cate-Tech/phosphor-shot</url>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">460</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Private things are covered by themselves</caption>
+      <image type="source" width="1120" height="760">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-shot/main/docs/screenshots/covered.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Arrows, boxes and text to explain what you mean</caption>
+      <image type="source" width="1120" height="760">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-shot/main/docs/screenshots/marks.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Record a screen or one window, with sound</caption>
+      <image type="source" width="1120" height="760">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-shot/main/docs/screenshots/record.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0b5</color>
+    <color type="primary" scheme_preference="dark">#17613c</color>
+  </branding>
+  <releases>
+    <release version="0.1.0" date="2026-12-30">
+      <description>
+        <p>First release: screenshots with private text and faces covered before you save or copy, marks and crop, recording of a screen or a window with sound, the Print key, and the same in the terminal.</p>
+      </description>
+    </release>
+  </releases>
+</component>

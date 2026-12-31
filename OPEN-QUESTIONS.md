@@ -1,6 +1,8 @@
 # Phosphor Shot: Open questions
 
-Answer these before code. Each answer moves into [DECISIONS.md](DECISIONS.md) as a new numbered entry, and is deleted here.
+The two questions from the plan are answered: faces are in 0.1 (D14), and the Print key is asked about once (D15).
 
-1. Is face blur wanted in v0.1?
-2. Should Shot replace the desktop's built-in screenshot key in Petra, or sit beside it?
+Still open:
+
+1. Should Shot offer to switch on Do Not Disturb while it records?
+2. Should it cover street addresses? Rules for those cover a lot of harmless text too.

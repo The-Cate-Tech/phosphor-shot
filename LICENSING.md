@@ -4,20 +4,29 @@
 
 GPL-3.0-or-later. Copyright (C) 2026 Dennis Walter Godowsky. The names "Phosphor" and "Phosphor Shot" and the icon are trademarks; see [TRADEMARKS.md](TRADEMARKS.md).
 
-## Rules every Phosphor app follows
+## Carried in the source and compiled in
 
-- Third-party tools are called as separate programs where possible, never linked unless their licence is compatible and recorded here.
-- GPL-2.0-only tools are only ever called as separate programs.
-- Nothing proprietary is bundled or redistributed. Where a proprietary component is needed, the app points to the vendor or distro source and shows its licence before install.
-- Model weights are never bundled; users load their own.
+libfacedetection's Rust version, copyright Shiqi Yu, BSD-3-Clause, with its model. Checked 2026-12-30 at commit 6e55db2de7f008c093048cc69384d98780a60cb4. Its repository reports results on WIDER FACE, a research collection of photos; no photos are carried here. See [crates/libfacedetection/UPSTREAM.md](crates/libfacedetection/UPSTREAM.md).
 
-## Dependencies and notes (from planning; verify each before use)
+## Compiled in
 
-- Portals are used over D-Bus. GStreamer is LGPL. Tesseract is Apache-2.0.
-- Face detection: use OpenCV (Apache-2.0) with a small detector. Check and record the licence of the model weights before bundling. If unclear, make it user-loaded instead.
+The Rust crates in [THIRD-PARTY.md](THIRD-PARTY.md), all under licences that fit GPL-3.0-or-later. `build-aux/gen-third-party.sh` makes the list and stops at a licence nobody has looked at.
 
-## To verify before code
+## Linked, from the system's packages
 
-- [ ] Every item above checked against its current upstream licence file, with the date checked.
-- [ ] Every Rust crate or Python package added gets a row here: name, licence, how it's used.
-- [ ] Bundled fonts: Inter (OFL) and any others, with their licence files.
+GTK 4, libadwaita, Pango, Cairo and GStreamer. LGPL-2.1-or-later or, for Cairo, LGPL-2.1-only or MPL-1.1. All dynamically.
+
+## Called as separate programs
+
+| Program | Licence |
+|---|---|
+| Tesseract and its English data | Apache-2.0 |
+| `lsblk`, `nmcli`, `dnf`, `rpm`, `gnome-software` | GPL and LGPL |
+
+## Codecs
+
+None are carried or downloaded. VP8 and Opus are free formats. H.264 is patented; Shot only uses an encoder that's already on the PC, like the graphics card's.
+
+## In the icon and the pictures
+
+Letter outlines from Inter, OFL-1.1. The people, addresses, passwords and the face in the screenshots and the self-test are made up; the face is drawn by the program.

@@ -45,3 +45,59 @@ Rust + GTK4/libadwaita. Capture goes through xdg-desktop-portal (Screenshot, Scr
 ### D11. A command-line front end
 
 `phosphor-shot` has a plain-text CLI on the same engine as the window, for scripting, SSH and headless use.
+
+## Decided with 0.1.0 (2026-12-30)
+
+### D12. Screenshots and recording both in 0.1
+
+Dennis's choice. Recordings aren't covered, so the window says that before, during and after.
+
+### D13. Solid boxes, blur as an extra
+
+Dennis's choice; replaces "blur" in the plan. Blurred or pixelated text can sometimes be recovered. A solid box can't, because the pixels are replaced. A test checks that two pictures that differ only under the boxes come out identical, byte for byte. Boxes are drawn after blurs, so a blur can't smear a covered pixel out from under its box.
+
+### D14. Faces in 0.1, with libfacedetection
+
+Dennis chose faces in 0.1. The plan named OpenCV. libfacedetection's own Rust version does the same with no C++ and no separate model file, and its licence (BSD-3-Clause) covers the model in the same repository. It isn't on crates.io, so it's carried in `crates/libfacedetection`, unchanged. It finds that there is a face, never whose.
+
+### D15. The Print key is asked about once
+
+Dennis's choice. GNOME's tool moves to Super+Print, and what was set before is remembered and put back.
+
+### D16. The desktop's uncovered copy is removed
+
+GNOME's picker saves the picture in Pictures/Screenshots, adds it to the recent files and puts it on the clipboard before Shot gets it. Leaving it there would make the promise false. Shot deletes the file as soon as it's read, but only if it's an ordinary file of yours, made after Shot asked, and still the one that was read. The clipboard is emptied only if it holds exactly that picture. A switch in Settings turns this off.
+
+### D17. Shot can't look at the screen by itself
+
+Every picture and recording starts in the desktop's own picker. No token is kept that would skip the question next time.
+
+### D18. Text is read twice, in overlapping tiles
+
+Tesseract lost half the words when a dark terminal and a white page were side by side. Tiles of 1000 x 640 pixels, plain and with every dark block turned light, found all of them. An extra box is one click to take off.
+
+### D19. Copy and Save wait for the search
+
+They work once Shot has looked, a few seconds at most. If the text can't be read, a window says that nothing is covered.
+
+### D20. All windows of Shot hide while a screenshot is taken
+
+The list beside a picture shows what was covered, in plain text.
+
+### D21. No codec is carried
+
+WebM (VP8 and Opus) works with Rocky's own packages. For MP4, Shot tries the encoders the PC has and uses the first that really works.
+
+### D22. Three workarounds for PipeWire 1.4 in recordings
+
+- Its plugin loses the note that says how big a window is, so Shot measures the window by what's transparent around it.
+- It sometimes gives every picture the same time, which turns eight seconds into two. Shot times each picture when it arrives.
+- Being asked to agree on a format again in the middle of a stream could stop it for good. Shot keeps that question away from it.
+
+Encoding can go on after Stop on a slow PC. Shot waits as long as anything still moves, and gives up after 45 seconds of nothing.
+
+Every finished recording is opened again, and Shot says so if it can't be read.
+
+### D23. No connection to Local AI yet
+
+The first release should prove the covering. The connector comes in 0.2, with the suite's warnings.
