@@ -10,3 +10,5 @@ For code:
 4. Say when an AI tool wrote a significant part: `Assisted-by: NAME (COMPANY)` in the commit. You're the author and answer for it.
 5. Sign off your commits (`git commit -s`).
 6. A new crate: run `bash build-aux/gen-third-party.sh`.
+
+AI-assisted work is welcome when it says so: see [AI-POLICY.md](AI-POLICY.md).

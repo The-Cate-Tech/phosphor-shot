@@ -72,6 +72,8 @@ sudo make install
 
 The code, documents and icon were written with Claude Opus 5.6 (Anthropic), to Dennis Godowsky's design and decisions. The tests in [TESTING.md](TESTING.md) were run by Claude in containers. The app finds text with rules, not with a language model. Faces are found by a small neural network that only says where a face is, never whose; it's part of the program and works offline.
 
+The policy for the whole suite: [AI-POLICY.md](AI-POLICY.md).
+
 ## More
 
 [DECISIONS.md](DECISIONS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [ROADMAP.md](ROADMAP.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [TESTING.md](TESTING.md) · [LICENSING.md](LICENSING.md) · [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [TRADEMARKS.md](TRADEMARKS.md)
