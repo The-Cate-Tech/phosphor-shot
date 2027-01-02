@@ -40,4 +40,4 @@ Screenshots and screen recordings that redact themselves before you share them.
 ## Open questions for Dennis
 
 1. Is face blur wanted in v0.1?
-2. Should Shot replace the desktop's built-in screenshot key in Petra, or sit beside it?
+2. Should Shot replace the desktop's built-in screenshot key in Phosphor OS, or sit beside it?
