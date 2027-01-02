@@ -6,6 +6,7 @@ mod canvas;
 mod dialogs;
 mod film;
 mod theme;
+mod update_check;
 mod window;
 
 use adw::prelude::*;
